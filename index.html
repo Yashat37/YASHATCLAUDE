@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITCareer — Трудоустройство в IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0d13;
+      --bg2:       #0f1420;
+      --bg3:       #141926;
+      --surface:   #1a2235;
+      --accent:    #00c9a7;
+      --accent2:   #0ea5e9;
+      --text:      #e2e8f0;
+      --muted:     #8896b0;
+      --border:    #1e2d45;
+      --radius:    12px;
+      --trans:     0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    img { display: block; max-width: 100%; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ─── Scrollbar ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ─── Buttons ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: var(--trans);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #000;
+    }
+    .btn-primary:hover { filter: brightness(1.15); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,201,167,.35); }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn-outline:hover { background: var(--accent); color: #000; transform: translateY(-2px); }
+
+    /* ─── Section titles ─── */
+    .section-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(0,201,167,.1);
+      border: 1px solid rgba(0,201,167,.25);
+      padding: 4px 14px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-title span { color: var(--accent); }
+    .section-sub { color: var(--muted); font-size: 17px; max-width: 560px; }
+
+    /* ─── HEADER ─── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 24px;
+      transition: var(--trans);
+    }
+    header.scrolled {
+      background: rgba(10,13,19,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--accent); }
+
+    nav { display: flex; gap: 32px; align-items: center; }
+    nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color var(--trans);
+    }
+    nav a:hover { color: var(--text); }
+
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .burger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: var(--trans); }
+
+    /* ─── HERO ─── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 72px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 60% 40%, rgba(0,201,167,.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 20% 80%, rgba(14,165,233,.07) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,201,167,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,201,167,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,201,167,.1);
+      border: 1px solid rgba(0,201,167,.3);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 28px;
+      animation: fadeDown .6s ease both;
+    }
+    .hero-badge::before { content: ''; display: block; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+
+    .hero-title {
+      font-size: clamp(36px, 5.5vw, 68px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+      animation: fadeUp .7s .1s ease both;
+    }
+    .hero-title .hl { color: var(--accent); }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 40px;
+      animation: fadeUp .7s .2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeUp .7s .3s ease both;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ─── STATS ─── */
+    #stats { padding: 80px 0; }
+    .stats-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: hidden;
+    }
+    .stat {
+      padding: 48px 40px;
+      text-align: center;
+      position: relative;
+      transition: background var(--trans);
+    }
+    .stat:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 20%; bottom: 20%;
+      width: 1px;
+      background: var(--border);
+    }
+    .stat:hover { background: rgba(0,201,167,.04); }
+    .stat-num {
+      font-size: clamp(42px, 5vw, 64px);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label { color: var(--muted); font-size: 16px; }
+
+    /* ─── ABOUT ─── */
+    #about { padding: 100px 0; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 16px 24px;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 32px rgba(0,201,167,.4);
+    }
+    .about-list { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+    .about-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .about-icon {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      background: rgba(0,201,167,.1);
+      border: 1px solid rgba(0,201,167,.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .about-item h4 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+    .about-item p { font-size: 14px; color: var(--muted); }
+
+    /* ─── SPECIALIZATIONS ─── */
+    #specializations { padding: 100px 0; background: var(--bg2); }
+    .spec-header { text-align: center; margin-bottom: 60px; }
+    .spec-header .section-sub { margin: 0 auto; }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .spec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: var(--trans);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .spec-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transition: transform var(--trans);
+    }
+    .spec-card:hover { border-color: rgba(0,201,167,.4); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.4); }
+    .spec-card:hover::before { transform: scaleX(1); }
+    .spec-icon { font-size: 32px; margin-bottom: 16px; }
+    .spec-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .spec-card p { font-size: 14px; color: var(--muted); }
+    .spec-tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(0,201,167,.1);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    /* ─── HOW WE WORK ─── */
+    #how { padding: 100px 0; }
+    .how-header { text-align: center; margin-bottom: 64px; }
+    .how-header .section-sub { margin: 0 auto; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: calc(12.5%);
+      right: calc(12.5%);
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      z-index: 0;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 80px; height: 80px;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 24px;
+      position: relative;
+      transition: var(--trans);
+    }
+    .step:hover .step-num {
+      background: var(--accent);
+      color: #000;
+      box-shadow: 0 0 24px rgba(0,201,167,.5);
+    }
+    .step h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .step p { font-size: 14px; color: var(--muted); }
+
+    /* ─── REVIEWS ─── */
+    #reviews { padding: 100px 0; background: var(--bg2); }
+    .reviews-header { text-align: center; margin-bottom: 60px; }
+    .reviews-header .section-sub { margin: 0 auto; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: var(--trans);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .review-card:hover { border-color: rgba(0,201,167,.3); transform: translateY(-4px); }
+    .review-stars { color: #f59e0b; font-size: 14px; letter-spacing: 2px; }
+    .review-text { font-size: 14px; color: var(--muted); line-height: 1.7; flex: 1; }
+    .review-author { display: flex; align-items: center; gap: 14px; }
+    .review-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #000;
+      flex-shrink: 0;
+    }
+    .review-name { font-size: 15px; font-weight: 600; }
+    .review-role { font-size: 12px; color: var(--muted); }
+
+    /* ─── PRICING ─── */
+    #pricing { padding: 100px 0; }
+    .pricing-header { text-align: center; margin-bottom: 60px; }
+    .pricing-header .section-sub { margin: 0 auto; }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+      position: relative;
+      transition: var(--trans);
+    }
+    .pricing-card.featured {
+      border-color: rgba(0,201,167,.5);
+      background: linear-gradient(135deg, rgba(0,201,167,.07), rgba(14,165,233,.05));
+    }
+    .pricing-badge-top {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #000;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .pricing-icon { font-size: 40px; margin-bottom: 20px; }
+    .pricing-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .pricing-card p { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    .pricing-value {
+      font-size: 48px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .pricing-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+    .pricing-features { display: flex; flex-direction: column; gap: 12px; }
+    .pricing-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .pricing-feature::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ─── CONTACT / FORM ─── */
+    #contact { padding: 100px 0; background: var(--bg2); }
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-info h2 { font-size: clamp(28px, 3vw, 40px); font-weight: 800; margin-bottom: 16px; }
+    .contact-info p { color: var(--muted); font-size: 16px; margin-bottom: 40px; }
+    .contact-items { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      background: rgba(0,201,167,.1);
+      border: 1px solid rgba(0,201,167,.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .contact-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .contact-item p { font-size: 14px; color: var(--muted); }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+    }
+    .form-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 28px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .form-group label { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      transition: border-color var(--trans);
+      outline: none;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,201,167,.1);
+    }
+    .form-group select option { background: var(--bg3); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; margin-top: 8px; justify-content: center; font-size: 16px; padding: 16px; }
+
+    /* form status */
+    #form-status {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+    }
+    #form-status.success {
+      display: block;
+      background: rgba(0,201,167,.12);
+      border: 1px solid rgba(0,201,167,.3);
+      color: var(--accent);
+    }
+    #form-status.error {
+      display: block;
+      background: rgba(239,68,68,.1);
+      border: 1px solid rgba(239,68,68,.3);
+      color: #f87171;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 64px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .logo { font-size: 20px; margin-bottom: 16px; }
+    .footer-brand p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+    .footer-col h4 { font-size: 14px; font-weight: 700; margin-bottom: 20px; color: var(--text); }
+    .footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+    .footer-col li a { font-size: 14px; color: var(--muted); transition: color var(--trans); }
+    .footer-col li a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ─── Animations ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .4; }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: .6; }
+      50%       { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── Mobile nav ─── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: rgba(10,13,19,.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+      padding: 24px;
+      gap: 24px;
+      z-index: 999;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-size: 17px; font-weight: 500; color: var(--muted); }
+    .mobile-nav a:hover { color: var(--text); }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .burger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-badge { bottom: -12px; right: 0; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .steps::before { display: none; }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .stats-wrap { grid-template-columns: 1fr; }
+      .stat::after { display: none; }
+      .steps { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#home" class="logo">IT<span>Career</span></a>
+    <nav>
+      <a href="#home">Главная</a>
+      <a href="#about">О нас</a>
+      <a href="#specializations">Вакансии</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#pricing">Цены</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary" style="font-size:13px;padding:10px 22px;">Оставить заявку</a>
+    <div class="burger" id="burger" role="button" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#home" class="mob-link">Главная</a>
+  <a href="#about" class="mob-link">О нас</a>
+  <a href="#specializations" class="mob-link">Вакансии</a>
+  <a href="#reviews" class="mob-link">Отзывы</a>
+  <a href="#pricing" class="mob-link">Цены</a>
+  <a href="#contact" class="mob-link">Контакты</a>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">#1 сервис трудоустройства в продуктовый IT</div>
+      <h1 class="hero-title">
+        Найдём вам работу в IT<br />
+        или <span class="hl">вернём деньги</span>
+      </h1>
+      <p class="hero-sub">
+        Помогаем специалистам попасть в продуктовые IT-компании. Персональный подход, реальные оферы, полное сопровождение от резюме до выхода на работу.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Оставить заявку →</a>
+        <a href="#how" class="btn btn-outline">Как мы работаем</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Листать</span>
+  </div>
+</section>
+
+<!-- ═══════════════════ STATS ═══════════════════ -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-wrap reveal">
+      <div class="stat">
+        <div class="stat-num" data-target="12">0</div>
+        <div class="stat-label">лет опыта на рынке IT-рекрутинга</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-target="4800">0</div>
+        <div class="stat-label">специалистов успешно трудоустроены</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-target="94">0</div>
+        <div class="stat-label">% успешных кейсов</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ ABOUT ═══════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img">🚀</div>
+        <div class="about-badge">Работаем с 2012 года</div>
+      </div>
+      <div class="reveal">
+        <div class="section-tag">О нас</div>
+        <h2 class="section-title">Мы — ваш партнёр<br /><span>по карьере в IT</span></h2>
+        <p class="section-sub" style="margin-bottom:32px;">
+          ITCareer — специализированный сервис трудоустройства в продуктовые IT-компании. Мы знаем рынок изнутри и помогаем соискателям выгодно представить себя работодателям.
+        </p>
+        <div class="about-list">
+          <div class="about-item">
+            <div class="about-icon">🎯</div>
+            <div>
+              <h4>Точное попадание</h4>
+              <p>Подбираем вакансии строго под ваш профиль, опыт и карьерные цели</p>
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-icon">🤝</div>
+            <div>
+              <h4>Полное сопровождение</h4>
+              <p>От доработки резюме до переговоров по офферу — мы рядом на каждом шаге</p>
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-icon">💰</div>
+            <div>
+              <h4>Гарантия результата</h4>
+              <p>Оплата только после успешного трудоустройства. Не нашли — возвращаем деньги</p>
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-icon">🌐</div>
+            <div>
+              <h4>База партнёров</h4>
+              <p>Прямые отношения с 300+ IT-компаниями по всей России и СНГ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SPECIALIZATIONS ═══════════════════ -->
+<section id="specializations">
+  <div class="container">
+    <div class="spec-header reveal">
+      <div class="section-tag">Специализации</div>
+      <h2 class="section-title">Позиции, с которыми<br /><span>мы работаем</span></h2>
+      <p class="section-sub">Глубокая экспертиза в продуктовых ролях — знаем, что нужно работодателям и как вас продать</p>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-card reveal">
+        <div class="spec-icon">📦</div>
+        <h3>Менеджер продукта</h3>
+        <p>Стратегия, развитие продукта, работа с метриками и командой разработки</p>
+        <span class="spec-tag">Product Manager</span>
+      </div>
+      <div class="spec-card reveal">
+        <div class="spec-icon">📋</div>
+        <h3>Менеджер проекта</h3>
+        <p>Управление проектами, сроками, командой и стейкхолдерами</p>
+        <span class="spec-tag">Project Manager</span>
+      </div>
+      <div class="spec-card reveal">
+        <div class="spec-icon">🏆</div>
+        <h3>Product Owner</h3>
+        <p>Управление бэклогом, приоритизация, связь бизнеса и разработки</p>
+        <span class="spec-tag">Product Owner</span>
+      </div>
+      <div class="spec-card reveal">
+        <div class="spec-icon">📊</div>
+        <h3>Бизнес-аналитик</h3>
+        <p>Сбор требований, моделирование процессов, оптимизация бизнеса</p>
+        <span class="spec-tag">Business Analyst</span>
+      </div>
+      <div class="spec-card reveal">
+        <div class="spec-icon">📈</div>
+        <h3>Продуктовый аналитик</h3>
+        <p>Анализ данных, A/B тесты, метрики роста, дашборды</p>
+        <span class="spec-tag">Product Analyst</span>
+      </div>
+      <div class="spec-card reveal">
+        <div class="spec-icon">🔧</div>
+        <h3>Системный аналитик</h3>
+        <p>Проектирование систем, API-интеграции, технические требования</p>
+        <span class="spec-tag">System Analyst</span>
+      </div>
+      <div class="spec-card reveal">
+        <div class="spec-icon">💻</div>
+        <h3>Аналитик-разработчик</h3>
+        <p>Аналитика с навыками разработки, SQL, BI-инструменты, автоматизация</p>
+        <span class="spec-tag">Analyst Developer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ HOW WE WORK ═══════════════════ -->
+<section id="how">
+  <div class="container">
+    <div class="how-header reveal">
+      <div class="section-tag">Процесс</div>
+      <h2 class="section-title">Как мы работаем:<br /><span>4 шага до оффера</span></h2>
+      <p class="section-sub">Прозрачный процесс без лишних слов. Средний срок трудоустройства — 6 недель</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Заявка и анализ</h3>
+        <p>Вы оставляете заявку. Мы изучаем ваш опыт, навыки и карьерные цели на бесплатном созвоне</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>Подготовка</h3>
+        <p>Дорабатываем резюме, готовим LinkedIn и сопроводительные письма под каждую компанию</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>Поиск и отклики</h3>
+        <p>Направляем ваш профиль партнёрам, откликаемся на вакансии, договариваемся о собеседованиях</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <h3>Оффер и старт</h3>
+        <p>Помогаем пройти интервью, провести переговоры по зарплате и принять лучший оффер</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ REVIEWS ═══════════════════ -->
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <div class="section-tag">Отзывы</div>
+      <h2 class="section-title">Что говорят<br /><span>наши клиенты</span></h2>
+      <p class="section-sub">Реальные истории людей, которые нашли работу мечты вместе с нами</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«За 2 месяца получил 5 оферов из топовых компаний. Команда ITCareer буквально перекроила моё резюме — стало намного сильнее. Выбрал Яндекс с зарплатой в 1.5 раза выше прежней!»</p>
+        <div class="review-author">
+          <div class="review-avatar">АК</div>
+          <div>
+            <div class="review-name">Алексей Карпов</div>
+            <div class="review-role">Product Manager, Яндекс</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Переходила из банкинга в IT — казалось, что это нереально. ITCareer нашли компанию, которая ценит финансовый бэкграунд. Теперь я бизнес-аналитик в финтех-стартапе!»</p>
+        <div class="review-author">
+          <div class="review-avatar">МС</div>
+          <div>
+            <div class="review-name">Мария Соколова</div>
+            <div class="review-role">Business Analyst, Тинькофф</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Думал, что всё найду сам через HH — потратил 4 месяца впустую. С ITCareer за 5 недель получил оффер в VK с удалёнкой. Стоимость услуг окупилась за первые 2 недели.»</p>
+        <div class="review-author">
+          <div class="review-avatar">ДН</div>
+          <div>
+            <div class="review-name">Дмитрий Нечаев</div>
+            <div class="review-role">System Analyst, VK</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Хотела стать Product Owner без опыта в IT. Ребята помогли переупаковать 7-летний опыт в телекоме как релевантный. Получила оффер на джуниор PO с хорошим ростом.»</p>
+        <div class="review-author">
+          <div class="review-avatar">ЕВ</div>
+          <div>
+            <div class="review-name">Екатерина Волкова</div>
+            <div class="review-role">Product Owner, Сбер</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Особенно ценю подготовку к интервью — разобрали 30+ типовых вопросов, провели 3 мок-собеседования. Шёл на реальное интервью как на репетицию. Принят с первого раза.»</p>
+        <div class="review-author">
+          <div class="review-avatar">ИМ</div>
+          <div>
+            <div class="review-name">Иван Морозов</div>
+            <div class="review-role">Product Analyst, Авито</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Переезжала из регионального города, хотела найти удалёнку. ITCareer нашли 8 вакансий с полной удалёнкой, помогли договориться на 15% выше изначального оффера.»</p>
+        <div class="review-author">
+          <div class="review-avatar">НА</div>
+          <div>
+            <div class="review-name">Наталья Александрова</div>
+            <div class="review-role">Project Manager, Lamoda</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PRICING ═══════════════════ -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <div class="section-tag">Стоимость</div>
+      <h2 class="section-title">Честная оплата<br /><span>только за результат</span></h2>
+      <p class="section-sub">Вы платите только если мы нашли вам работу. Никаких скрытых комиссий и предоплат</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-icon">🎯</div>
+        <h3>Стандарт</h3>
+        <p>Для специалистов с опытом от 2 лет, готовых к активному поиску</p>
+        <div class="pricing-value">30%</div>
+        <div class="pricing-sub">от первой месячной зарплаты</div>
+        <div class="pricing-features">
+          <div class="pricing-feature">Доработка резюме и LinkedIn</div>
+          <div class="pricing-feature">Подбор вакансий под профиль</div>
+          <div class="pricing-feature">Подготовка к собеседованиям</div>
+          <div class="pricing-feature">Сопровождение до оффера</div>
+          <div class="pricing-feature">Поддержка на 1 месяц после выхода</div>
+          <div class="pricing-feature">Оплата только после трудоустройства</div>
+        </div>
+      </div>
+      <div class="pricing-card featured reveal">
+        <div class="pricing-badge-top">Гарантия возврата</div>
+        <div class="pricing-icon">🛡️</div>
+        <h3>С гарантией</h3>
+        <p>Если не трудоустроим в течение 3 месяцев — возвращаем 100% оплаты</p>
+        <div class="pricing-value">30%</div>
+        <div class="pricing-sub">+ предоплата 5 000 ₽ (входит в стоимость)</div>
+        <div class="pricing-features">
+          <div class="pricing-feature">Всё из тарифа Стандарт</div>
+          <div class="pricing-feature">Письменная гарантия возврата</div>
+          <div class="pricing-feature">Приоритетный менеджер 24/7</div>
+          <div class="pricing-feature">Неограниченное число мок-интервью</div>
+          <div class="pricing-feature">Переговоры по офферу включены</div>
+          <div class="pricing-feature">Поддержка 3 месяца после выхода</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CONTACT / FORM ═══════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="reveal">
+        <div class="section-tag">Контакты</div>
+        <h2 class="section-title">Начните путь<br /><span>к работе мечты</span></h2>
+        <p>Оставьте заявку — мы свяжемся в течение 2 часов и расскажем о вашем потенциале на рынке IT.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📱</div>
+            <div>
+              <h4>Телефон</h4>
+              <p>+7 (495) 123-45-67</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p>hello@itcareer.ru</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">💬</div>
+            <div>
+              <h4>Telegram</h4>
+              <p>@itcareer_support</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div>
+              <h4>Время работы</h4>
+              <p>Пн–Пт: 9:00–20:00 МСК</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-card reveal">
+        <h3>Оставить заявку</h3>
+        <form id="applicationForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fio">ФИО *</label>
+              <input type="text" id="fio" name="fio" placeholder="Иван Иванов" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Телефон *</label>
+              <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="position">Желаемая должность *</label>
+              <select id="position" name="position" required>
+                <option value="" disabled selected>Выберите должность</option>
+                <option>Менеджер продукта (PM)</option>
+                <option>Менеджер проекта</option>
+                <option>Product Owner</option>
+                <option>Бизнес-аналитик</option>
+                <option>Продуктовый аналитик</option>
+                <option>Системный аналитик</option>
+                <option>Аналитик-разработчик</option>
+                <option>Другое</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="city">Город *</label>
+              <input type="text" id="city" name="city" placeholder="Москва" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="comment">Комментарий</label>
+            <textarea id="comment" name="comment" placeholder="Расскажите немного о себе: текущий опыт, желаемая зарплата, предпочтения по формату работы..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit" id="submitBtn">
+            <span id="submitText">Отправить заявку</span>
+            <span id="submitSpinner" style="display:none;">⏳</span>
+          </button>
+          <div id="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">IT<span>Career</span></div>
+        <p>Специализированный сервис трудоустройства в продуктовые IT-компании. Работаем с 2012 года, 4800+ успешных кейсов.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="#home">Главная</a></li>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#specializations">Вакансии</a></li>
+          <li><a href="#how">Как мы работаем</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="#specializations">Product Manager</a></li>
+          <li><a href="#specializations">Business Analyst</a></li>
+          <li><a href="#specializations">System Analyst</a></li>
+          <li><a href="#pricing">Цены</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+          <li><a href="mailto:hello@itcareer.ru">hello@itcareer.ru</a></li>
+          <li><a href="#">Telegram</a></li>
+          <li><a href="#">ВКонтакте</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 ITCareer. Все права защищены.</span>
+      <span>Политика конфиденциальности · Публичная оферта</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── Header scroll ── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* ── Mobile burger ── */
+  const burger    = document.getElementById('burger');
+  const mobileNav = document.getElementById('mobileNav');
+  burger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+  document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+  /* ── Reveal on scroll ── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        revealObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ── Counter animation ── */
+  function animateCounter(el) {
+    const target = +el.dataset.target;
+    const duration = 1800;
+    const step = 16;
+    const increment = target / (duration / step);
+    let current = 0;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) { el.textContent = target + (target === 94 ? '%' : target >= 1000 ? '+' : ''); clearInterval(timer); }
+      else el.textContent = Math.floor(current) + (target === 94 ? '%' : target >= 1000 ? '+' : '');
+    }, step);
+  }
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('[data-target]').forEach(el => animateCounter(el));
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+  const statsSection = document.getElementById('stats');
+  if (statsSection) statsObserver.observe(statsSection);
+
+  /* ── URL бота — замените на ваш публичный адрес (ngrok/VPS) ── */
+  const BOT_SERVER = 'https://ВСТАВЬТЕ_URL_БОТА_ЗДЕСЬ';
+
+  /* ── Form submission ── */
+  document.getElementById('applicationForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const fio      = document.getElementById('fio').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const position = document.getElementById('position').value;
+    const city     = document.getElementById('city').value.trim();
+    const comment  = document.getElementById('comment').value.trim();
+    const statusEl = document.getElementById('form-status');
+    const btn      = document.getElementById('submitBtn');
+    const btnText  = document.getElementById('submitText');
+    const spinner  = document.getElementById('submitSpinner');
+
+    if (!fio || !phone || !position || !city) {
+      statusEl.className = 'error';
+      statusEl.textContent = '⚠️ Пожалуйста, заполните все обязательные поля.';
+      return;
+    }
+
+    btn.disabled = true;
+    btnText.textContent = 'Отправка...';
+    spinner.style.display = 'inline';
+    statusEl.className = '';
+    statusEl.style.display = 'none';
+
+    try {
+      const res = await fetch(BOT_SERVER + '/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fio, phone, position, city, comment: comment || 'не указан' })
+      });
+      const data = await res.json();
+
+      if (data.ok) {
+        statusEl.className = 'success';
+        statusEl.textContent = '✅ Заявка отправлена! Мы свяжемся с вами в течение 2 часов.';
+        this.reset();
+      } else {
+        throw new Error('Сервер вернул ошибку');
+      }
+    } catch (err) {
+      statusEl.className = 'error';
+      statusEl.textContent = '❌ Не удалось отправить заявку. Убедитесь, что бот запущен, или напишите: hello@itcareer.ru';
+      console.error('Ошибка отправки:', err);
+    } finally {
+      btn.disabled = false;
+      btnText.textContent = 'Отправить заявку';
+      spinner.style.display = 'none';
+    }
+  });
+</script>
+</body>
+</html>
